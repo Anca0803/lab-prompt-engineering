@@ -33,6 +33,17 @@ Your mission is to transform their failing prompts into reliable, production-rea
 
 ---
 
+## Core path
+
+1. Write one simple prompt for each task.
+2. Run each prompt several times with the same input.
+3. Record failure patterns.
+4. Improve one prompt at a time.
+5. Add structure or examples.
+6. Compare the first and final versions with the same test set.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
+
 ## Introduction
 
 Welcome to the Prompt Engineering Lab! This hands-on exercise will teach you the **empirical science** of prompt engineering by building production-ready prompts through testing, iteration, and refinement.
@@ -80,6 +91,9 @@ In real-world AI applications, prompts that work once often fail when deployed a
 
 Create a simple prompt to classify customer messages (assuming call_openai is your helper function):
 
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Initial simple prompt for sentiment analysis
 sentiment_prompt_v1 = """
@@ -92,9 +106,14 @@ print("Sentiment Analysis Result:")
 print(result)
 ```
 
+</details>
+
 **Task 2: Product Description Generation**
 
 Create a simple prompt to generate product descriptions:
+
+<details>
+<summary>Show code for this step (python)</summary>
 
 ```python
 # Initial simple prompt for product description
@@ -108,9 +127,14 @@ print("Product Description Result:")
 print(result)
 ```
 
+</details>
+
 **Task 3: Data Extraction**
 
 Create a simple prompt to extract structured data:
+
+<details>
+<summary>Show code for this step (python)</summary>
 
 ```python
 # Initial simple prompt for data extraction
@@ -123,6 +147,8 @@ result = call_openai(extraction_prompt_v1)
 print("Data Extraction Result:")
 print(result)
 ```
+
+</details>
 
 **Expected outcome:** You have three basic prompts that produce some output (even if inconsistent).
 
@@ -286,54 +312,10 @@ print(result)
 
 ## Submission Guidelines
 
-### Submission hygiene
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
 
-- **Filenames:** Use clear, descriptive names (avoid vague names such as `lab.ipynb`, `final_v2.py`, or `untitled.md`).
-- **Scope:** Your **GitHub** repository must contain **only materials for this lab**—no unrelated projects, dumps, or personal files.
-- **README:** Include a `README.md` with how to run your work (when applicable) and a clear map of each file/folder. Any required **short narrative paragraph** must live in **`lab_summary.md`** at the repository root—**not** in `README.md`.
-
-**GitHub only:** Submit the URL to a **GitHub repository** that contains everything for this lab (Markdown, code, exports, images, decks). Do **not** submit a standalone Google Doc, Notion page, or cloud-only link as your primary deliverable—put sources or exports (for example `.md`, `.pdf`, `.pptx`, screenshots) **in the repository**.
-
-### What to Submit
-
-**Required deliverables:**
-
-1. **Code Notebook** (`prompt_engineering_lab.ipynb`)
-   - [ ] All code cells with working implementations
-   - [ ] All three prompt versions (v1, v2, v3) for each task
-   - [ ] Results from 5, 10, and 15-run tests
-   - [ ] Failure analysis tables and documentation
-
-2. **Failure Analysis Report**
-   - [ ] Table showing consistency percentages for all versions
-   - [ ] Documented failure patterns for each prompt type
-   - [ ] Comparison of v1 vs v3 improvements
-
-3. **Improved Prompts Documentation**
-   - [ ] Final version 3 prompts for all three tasks
-   - [ ] Brief explanation of why each improvement was made
-   - [ ] Notes on what techniques worked best for each task type
-
-4. **`lab_summary.md`**
-   - [ ] One **single paragraph** summarizing what you tried, what failed or improved, which techniques helped most, and what you would do differently next time (Markdown file at the repo root—**not** in `README.md`)
-
-### How to Submit
-
-1. Push **`prompt_engineering_lab.ipynb`**, **`lab_summary.md`**, and any supporting files to your **GitHub** repository.
-2. **Export your notebook** as HTML or PDF (optional, for easier review) if your cohort asks for it—keep the source of truth in the repo.
-3. **Include your failure analysis** in the notebook (tables/cells) and/or as a separate `.md` file in the repo if you prefer.
-4. Submit the **GitHub repository URL** in the deliverable field.
-
-### Success Criteria
-
-Your submission will be evaluated on:
-
-- [ ] **Failure Analysis Quality**: Clear identification of failure patterns through systematic testing
-- [ ] **Technical Implementation**: Correct use of few-shot and Chain-of-Thought techniques
-- [ ] **Measurable Improvement**: Demonstrated increase in consistency (ideally >80% for v3)
-- [ ] **Brief narrative**: `lab_summary.md` contains one clear paragraph tying results to what you learned (not a multi-page essay)
-
----
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Troubleshooting
 
@@ -451,3 +433,38 @@ These skills are essential for building reliable, production-ready AI applicatio
 ---
 
 *Good luck with your prompt engineering journey! Remember: the best prompts come from systematic testing, iteration, and understanding your specific use case.*
+
+## Progressive tips and templates
+
+Use this section after you try the core path.
+
+### Tip 1: Change one prompt variable
+
+Change the instruction, format, or example. Do not change all three in one experiment.
+
+### Tip 2: Use a small evaluation table
+
+Record the prompt version, input, output, failure, and next change.
+
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.

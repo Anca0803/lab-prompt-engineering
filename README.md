@@ -1,7 +1,5 @@
 # Prompt Engineering Lab
 
-**Track:** Module 2 — Prompt engineering · **When:** Week 2, Day 5 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files
